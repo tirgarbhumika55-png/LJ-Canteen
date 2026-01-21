@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Account</title>
+</head>
+{% load static %}
+
+<script src="https://code.jquery.com/jquery-3.7.1.min.js" integrity="sha256-/JqT3SQfawRcv/BIHPThkBvs0OEvtFFmqPF/lYI/Cxo=" crossorigin="anonymous"></script>
+<link rel="stylesheet" href="https://code.jquery.com/ui/1.13.3/themes/base/jquery-ui.css">
+
+ <script src="https://code.jquery.com/jquery-3.7.1.js"></script>
+ <script src="https://code.jquery.com/ui/1.13.3/jquery-ui.js"></script>
+<!-- bootstrp -->
+    
+   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-EVSTQN3/azprG1Anm3QDgpJLIm9Nao0Yz1ztcQTwFspd3yD65VohhpuuCOmLASjC" crossorigin="anonymous">
+    
+
+
+  <link
+   rel="stylesheet"
+   href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css"
+ />
+
+<script >
+    $(document).ready(function(){
+   $("#add_admin").click(function(){
+$("#Insert_div").show(100);
+$("#add_admin").hide(10);
+   });
+});
+
+$(document).ready(function(){
+   $("#cancel").click(function(){
+$("#Insert_div").hide();
+$("#add_admin").show();
+   });
+});
+
+</script>
+<style >
+    #new_admin{
+background-color:#1C1C24;
+width:1200px;
+margin-left: 20px;
+color: white;
+font-family:cursive;
+height: 40px;
+border-radius: 10px;
+margin-top:10px;
+font-size: 20px;
+   }
+.span_user1{
+   position: absolute;
+   
+   margin-top:8px;margin-left:8px
+}
+.span_user2{
+   position: absolute;
+   margin-left: 60px;
+   margin-top: 3px;
+}
+.span_user3{
+   position: absolute;
+   margin-left: 330px;
+   margin-top: 8px;
+
+} 	
+
+#Insert_div{
+width: 350px;
+margin-top:60px;
+margin-bottom: 100px;
+backdrop-filter: blur(110px);
+background-color: rgba(0, 4, 0,3.100);
+margin-left:450px;
+height: 390px;
+position: relative;
+border-radius: 10px;
+display: none;
+
+}
+
+
+</style>
+<body style="background-color: #13131A;">
+
+
+   
+
+
+<div style="position:absolute; width:99.2%;height:5%;">
+<br>
+<br>
+
+
+<form action="" method="GET" class="">
+       {% csrf_token %}
+       <input type="text" name="search_admin" class="input-field"   hidden>
+       <button type="submit" style="position: absolute;top:20px;right: 100px;font-family: cursive;border-radius: 6px;">SHOW ALL</button>
+
+   </form>
+
+   <form action="" method="GET" class="search">
+       {% csrf_token %}
+       <input type="text" name="search_User" placeholder=" Search a Username.." class="input-field" id="search_input">
+       <button type="submit" style="position: absolute;left: 277px;background-color: lightblue;border: white solid 1px;border-bottom: 2px solid white;border-start-end-radius: 9px;height:29px;border-bottom-right-radius:9px ;">
+           <i class="bi bi-search">GO</i></button>
+
+   </form>
+   
+   
+
+<div id="new_admin" class="animate__animated animate__backInRight"> 
+
+<span style="margin-left:6px;margin-top:6px;position: absolute;">ID</span>
+<span style="margin-left:60px;margin-top:6px;position: absolute;">DP</span>
+<span style="margin-left:125px;margin-top:6px;position: absolute;">Name</span>
+<span style="margin-left:390px;margin-top:6px;position: absolute;">Email</span>
+
+<span style="margin-left:790px;margin-top:6px;position: absolute;">Rank</span>
+
+<span style="margin-left:930px;margin-top:6px;position: absolute;">Date</span>
+
+</div>
+
+{% for x in USER_data %}
+<div id="new_admin" class="animate__animated animate__fadeInUp"> 
+
+   <img src="{% static '2202112.png' %}" width="25px" style="position:absolute;margin-left:60px;
+   margin-top: 8px; "> 
+
+
+   <span class="span_user1">{{forloop.counter}} </span><span class="span_user2">
+         <span class="span_user2">{{x.name | slice:":11"}} </span>   
+        <span class="span_user3">{{x.email}}</span>
+        <span class="" style="margin-left:800px;position:absolute;width: 400px">{{x.date}}</span>
+
+
+
+{%if forloop.counter == 1 %}
+
+
+<img src="{% static 'icons8-star-100.png' %}" width="32px" style="margin-left:740px;margin-top:5px;"> 
+{% elif forloop.counter <= 3%}
+<img src="{% static 'icons8-male-user-100.png' %}" width="32px" style="margin-left:740px;margin-top:5px;"> 
+
+{% else %}
+<img src="{% static 'icons8-user-shield-100.png' %}" width="32px" style="margin-left:740px;margin-top:5px;"> 
+
+
+{%endif%}
+</div>
+{% empty %}
+<p style="font-size:20px;margin-top: 100px;width: 90%;margin-left:5%; text-align: center; color: white;border-radius: 10px;border: solid 1px white;">NAME NOT FOUND </p>
+
+{% endfor %}
+
+
+<style>
+
+    .search{
+        
+        left: 290px;
+        border-radius: 7px;
+        top:18px;
+        position: absolute;
+        margin-left: 10px;
+        width: 25%;
+        max-width: 70%;
+        display: flex;
+        background-color:#9991;
+    }
+    #search_input{
+        width: 100%;
+        color: white;
+        background-color: #0001;
+        border-radius: 7px;
+        padding-left: 10px;
+    }
+
+
+</style>
+
+<script>
+
+  $(function(){ 
+    $( "#search_input" ).autocomplete({
+      source:"{% url 'autosuggest_user' %}",
+    });
+  });
+</script>
+
+</body>
+</html>

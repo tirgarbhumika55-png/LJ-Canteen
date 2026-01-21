@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html>
+<head>
+
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1,maximum-scale=1,minimum-scale=1,width=device-width,height=device-height">
+	<title>Login</title>
+    {% load static %}
+	<link rel="icon" type="logo/icon" href="{% static '1999625.png' %}">
+    <script  src="{% static 'jquery_3.6.min.js' %}"></script>
+    
+    <!-- bootstrp -->
+     
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-EVSTQN3/azprG1Anm3QDgpJLIm9Nao0Yz1ztcQTwFspd3yD65VohhpuuCOmLASjC" crossorigin="anonymous">
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
+
+     <link
+    rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css"
+  />
+    
+    <!-- bot -->
+    <script src="https://cdn.botpress.cloud/webchat/v1/inject.js"></script>
+    <script src="https://mediafiles.botpress.cloud/b54b4c65-0e07-448e-84c1-5a3820de84f7/webchat/config.js" defer ></script>
+
+</head>
+<style>
+
+ body{   user-select: none;
+         overflow: hidden;
+         display: flex;
+             }
+    
+  *{
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Poppins', sans-serif;
+}
+
+      
+</style>
+
+<script>
+ 
+ document.addEventListener("keydown", function(event) {
+  if (event.key === "Escape") {
+    document.getElementById("blur_bg").style.display = "none"; 
+    document.getElementById("blur_bg_2").style.display = "none";
+
+  }
+});
+ 
+ $(document).ready(function(){
+    $("#login_button").click(function(){
+$("#blur_bg").show(10);
+
+    });
+});
+
+ $(document).ready(function(){
+    $("#X_blur").click(function(){
+$("#blur_bg").hide(10);
+
+    });
+});
+
+
+
+ 
+ $(document).ready(function(){
+    $("#start_button_2").click(function(){
+$("#blur_bg_2").show(10);
+
+    });
+});
+
+ $(document).ready(function(){
+    $("#X_blur_X").click(function(){
+$("#blur_bg_2").hide(10);
+
+    });
+});
+
+ $(document).ready(function(){
+    $("#pop_X_Login").click(function(){
+$("#pop_Login").hide(10);
+
+    });
+});
+
+
+ 
+</script>
+<body>
+
+
+<iframe src='https://my.spline.design/interactiveaistartupheropage-356c996daa1cf923e1e08e515c5b33ad/' frameborder='0' width='100%' height='100%'style="position: fixed;" ></iframe>
+<div style="background-color: #191919;position: absolute;bottom:20px;right:20px;width: 139px;height: 37px;border-radius: 11px;display:flex;"><p style="color: white;font-family: cursive;margin-left: 45px;margin-top: 4px;" id="box_noch"></p>
+<img src="{% static '5d65e0d64fdee50d84e9212e4d6785fd.GIF' %}"id="eye" style="width:70px;height:50px;margin: -5px;margin-left: -10px;" >
+<p id="Let_s_Go" class="animate__animated animate__rubberBand" style="color:white;display: none;top: 8px;position: absolute;font-size: 17px;right:38px;"><b> Let's Go</b></p>
+</div>
+
+  
+<button style="margin-top:700px;margin-left:110px; border: solid 2px #191919;
+border-radius: 5px;
+font-family:cursive;
+font-size:20px;
+color: white;
+padding-right:100px;
+padding-left: 100px;
+padding-bottom:10px ;
+padding-top: 10px;
+position: absolute;
+background-color:#982827;
+ " id="login_button" class="animate__animated animate__fadeInUp" > Login </button>
+
+ 
+
+     
+
+
+<style >
+    #start_button_2:hover{
+
+ transform: scale(1.05);
+ transition-delay:0.1s;
+    }
+
+    #login_button:hover{ 
+
+ transform: scale(1.05);
+ transition-delay:0.1s;
+}
+
+</style>
+
+<button style="margin-top:700px;margin-left:400px; border: solid 1px #3430;
+backdrop-filter: blur(10px);
+background-color:#233273;
+font-family:cursive;
+border-radius: 5px;
+font-size:20px;
+color: white;
+padding-right:100px;
+padding-left: 100px;
+padding-bottom:10px ;
+padding-top: 10px;
+position: sticky;
+ " id="start_button_2" class="animate__animated animate__fadeInUp"> Registration</button>
+
+
+{% for message in messages %}
+   
+
+ 
+ <div style="position: absolute;right:170px;bottom:19px;background-color: black;background-color: #191919;position: absolute;border-radius: 11px;display:flex;width:400px;color: white;padding: 10px;height:40px;" class="animate__animated animate__zoomInRight" id="pop_Login" >
+     <p style="" >{{message |safe}} </p>
+     <button style="background-color: white;border-radius:9px;width:25px;height:30px;border: solid darkred; 2px;position: absolute;top: 6px;right: 10px;z-index: 1;" id="pop_X_Login"  >X </button>
+ 
+ <img src="{% static '737388Light5.gif' %}" style="transform: rotate(90deg);position: absolute;bottom: 1px;width: 100px;z-index:0;display: none;" class="" id="thunder_1">
+  <img src="{% static '737388Light5.gif' %}" style="transform: rotate(90deg);position: absolute;bottom:-30px;width: 100px;right: 0px;z-index:0;display: none;" id="thunder_2">
+  
+  <audio id="myAudio">
+  
+  <source src="{% static 'mixkit-select-click-1109.WAV' %}" type="audio/mp3">
+  
+</audio>
+
+ </div>
+
+
+ 
+ <script >
+
+
+
+
+window.onload = function myFunction() {
+  timeout = setTimeout(start, 2000);
+   
+   document.getElementById("myAudio").play();
+}
+
+function start() {
+  timeout = setTimeout(hide_pop_up,5000);
+   document.getElementById('thunder_1').style.display='';
+    document.getElementById('thunder_2').style.display='';
+    document.getElementById('eye').style.display='none';
+    document.getElementById('Let_s_Go').style.display='';
+    
+   
+}
+
+function hide_pop_up(){
+    document.getElementById('thunder_1').style.display='none';
+    document.getElementById('thunder_2').style.display='none';
+    document.getElementById('eye').style.display='';
+    document.getElementById('Let_s_Go').style.display='none';
+}
+
+
+ </script>
+
+ {% endfor %}
+
+<div   style=" background-color: #0015;top:10px;left:10px;right: 10px;bottom:10px; position: absolute;display:none;backdrop-filter: blur(10px);border-radius:20px;border: 1px white solid;width:99%;" class="container-fluid" id="blur_bg" >     
+
+ 
+ <button style="top:5px;right:10px;background-color:white;border:solid darkred 2PX;border-radius:20px;width:35px;height: 30px;position: absolute;" id="X_blur">X</button>
+
+
+ <div style=" background-color: #0018;border-radius:10px;width:530px;height:775px;
+ margin-left:10px;margin-top:20px;padding: 30px;" class="container-fluid">
+
+
+<h3 class="" style="color: #D3B4BD;">Lj canteen</h3>    
+
+<p class="h2" style="color: white;font-size: 33px;margin-top: 40px;" class="animate__animated animate__pulse"> Create an account</p>
+<p class="h6" style="color:white;font-family:sans-serif;margin-left:5px;" >Let's get started! </p>
+
+<form class="container" method="POST" action="{% url 'login_' %}">
+{% csrf_token %}
+ 
+
+ <div class="input-field " style="margin-top:40px">
+    <input type="text" required spellcheck="false" autocomplete="username" style="width: 95%;height:45px;" name="login_username">    
+    <label class="animate__animated animate__flash">username</label>
+  </div>
+ 
+ <div class="input-field " style="margin-top:40px">
+    <input type="Password" required spellcheck="false" style="width: 95%;height:45px;" name="login_password"> 
+    <label class="animate__animated animate__flash">Password</label>
+  </div>
+
+ <div class="input-field " style="margin-top:40px">
+    <input type="submit" value="Login" style="width: 95%;height:45px;border: 2px solid #4E4EE9;background-color:#4E4EE9;"
+    class="btn btn-primary" > 
+
+  <div class="input-field " style="margin-top:40px">
+   <p class="fw-light" style="color:white;margin-left:10px;">  Alredy have not an account? <a href="" style="color: white;font: bold;"><b>sign up</b></a></p>
+     </div>
+   </div>
+
+  </div>
+</form>
+
+
+
+    </div>  
+
+<div id="blur_bg_2" style=" background-color: #0015;top:10px;left:10px;right: 10px;bottom:10px; position: absolute;display: none;backdrop-filter: blur(10px);border-radius:20px;border: 1px white solid;width:99%;" class="container-fluid">
+
+  <button style="top:5px;right:10px;background-color:white;border:solid darkred 2PX;border-radius:20px;width:35px;height: 30px;position: absolute;" id="X_blur_X">X</button>
+
+
+
+
+
+
+ <div style=" background-color: #0018;border-radius:10px;width:530px;height:775px;
+ margin-left:10px;margin-top:20px;padding: 30px;" class="container-fluid"  id="X_blur_r" >
+
+
+<p class="h3" style="color: #D3B4BD;">Lj canteen</p>    
+
+<p class="h2" style="color: white;font-size: 33px;margin-top: 40px;"> Create an account</p>
+<p class="h6" style="color:white;font-family:sans-serif;margin-left:5px;">Let's get started! </p>
+
+<form class="container" method="POST" action="{% url 'register_form' %}">
+{% csrf_token %}
+<div class="input-field " style="margin-top:40px">
+    <input type="text" required spellcheck="false" style="width: 95%;height:45px;" name="name"> 
+    <label class="animate__animated animate__flash">Username</label>
+  </div>
+
+ <div class="input-field " style="margin-top:40px">
+    <input type="email" required spellcheck="false" style="width: 95%;height:45px;" name="email">    
+    <label class="animate__animated animate__flash">Email</label>
+  </div>
+ 
+ <div class="input-field " style="margin-top:40px">
+    <input type="Password" required spellcheck="false" style="width: 95%;height:45px;" name="password"> 
+    <label class="animate__animated animate__flash">Password</label>
+  </div>
+
+<div class="input-field" style="margin-top:40px">
+    <input type="Password" required spellcheck="false" name="password_2" style="width: 95%;height:45px;"> 
+    <label class="animate__animated animate__flash">confirm Password</label>
+  </div>
+
+<div class="input-field " style="margin-top:40px">
+    <input type="submit" value="Sign up" style="width: 95%;height:45px;border: 2px solid #4E4EE9;background-color:#4E4EE9;"
+    class="btn btn-primary" > 
+
+  <div class="input-field " style="margin-top:40px">
+   <p class="fw-light" style="color:white;margin-left:10px;">  Alredy have an account? <a href="" style="color: white;font: bold;"><b>Login</b></a></p>
+     
+
+     </div>
+   </div>
+  
+  </div>
+</form>
+  
+ </div>
+  
+</div>
+
+
+ 
+               
+
+<style >
+    
+    @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@200;300;400;500;600;700&display=swap');
+
+ 
+.input-field{
+  position: relative;
+}
+.input-field input{
+   width: 350px;
+  height: 60px;
+  border-radius: 6px;
+  font-size: 18px;
+  padding: 0 15px;
+  border: 2px solid #fff;
+  background: transparent;
+  color: #fff;
+  outline: none;
+}
+.input-field label{
+  position: absolute;
+  top: 50%;
+  left: 15px;
+  transform: translateY(-50%);
+  color: #fff;
+  font-size: 19px;
+  pointer-events: none;
+  transition: 0.3s;
+}
+input:focus{
+  border: 2px solid #18ffff;
+}
+input:focus ~ label,
+input:valid ~ label{
+  top: -10px;
+  left:0px;
+  color: yellow;
+  font-size: 16px;
+  padding: 0 2px;
+   
+}
+
+
+        .robot_pop:hover{
+            border: solid 3px green;
+        }
+         .robot_pop{
+            backdrop-filter: blur(40px);
+      background-color: rgba(0, 0, 0,0.15);
+            border: solid 3px white;
+            color: white;
+            filter: drop-shadow(1px 2px);
+            background-color:#001524;
+          
+            border-radius: 10px;
+            width:300px;
+            height:180px;
+           
+         }
+</style>
+    </body>
+    </html>

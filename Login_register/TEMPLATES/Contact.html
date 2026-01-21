@@ -1,0 +1,138 @@
+{% load static %}
+<html>
+  <head>
+    <script src="{% static 'jquery_3.6.min.js' %}"></script>
+  </head>
+  <body style="background-color:black;">
+    <iframe
+      src="https://my.spline.design/creditcardfloatinganimated-a7a6f9ccc2e1702e346a74de3bd73df3/"
+      width="60%"
+      height="80%"
+      style="position: absolute;margin-left:680px;margin-top:90px;border: transparent;"
+    ></iframe>
+    <h1
+      style="font-size:90px; position: absolute; margin-top:100px; margin-left:150px; font-family:revert;color: white;"
+    >
+      <b style="color:yellow;">Django,</b><br />project <br />developer
+    </h1>
+    <div class="fansi">
+      <p
+        style="font-family:revert; font-size:18px;position: absolute; margin-top:420px; margin-left:150px;color: white; "
+      > 
+        <b style="color:darkred;"
+          ><a href="/"> home page.</a></b
+        >
+      </p>
+    </div>
+    <p
+      style=" position: absolute;color:grey;margin-top:214px;margin-left:103px;font-size:20px;font-family: sans-serif;"
+    >
+      Email
+    </p>
+    <input
+      type="email"
+      style="background-color:transparent;width:319px;height:65px;border: solid 1px white;border-radius:80px;margin-top:193px;margin-left:73px; position: absolute;color: white;padding-left:120px;font-size: 19px;padding-right:260px;"
+      name="email_id_to_com"
+    />
+    <button
+      style="margin-top:200px;
+margin-left:530px;
+border: solid 2px white;
+border-radius: 30px;
+background-color:lightyellow;
+font-family:cursive;
+font-size:20px;
+color: black;
+padding-right:60px;
+padding-left: 60px;	
+padding-bottom:10px ;
+padding-top: 10px;
+position: absolute;
+ "
+    >
+      Get Contact
+    </button>
+    <img
+      src="{% static 'giphy (2).GIF' %}"
+      style="position:absolute; width:390px;margin-left:440px;margin-top:-210px;"
+    />
+
+    <style>
+       body{
+       	zoom:90%;
+       }
+      .fansi{
+
+      	border-radius: 34% 66% 69% 31% / 30% 35% 65% 70% ;
+      	width: 428px;
+      	height: 413px;
+      	background-image: url({% static 'Free Photo _ Abstract gradient neon lights.JPEG' %});
+      }
+      input{
+      		display: inline-block;
+      		color: #191919;
+      		caret-color:white;
+      		font-size:1px;
+      		font-family:cursive;
+
+      	}
+      	input:hover{
+      		border: solid 2px;
+      	}
+       </style>
+
+    <script>
+
+
+
+      	 $(document).ready(function(){
+      	$("#X_form_button").click(function(){
+      $("#QR_code").show();
+
+      });
+      });
+      	 $(document).ready(function(){
+      	$("#X_form").click(function(){
+      $("#QR_code").hide();
+
+      });
+      });
+    </script>
+
+    <div
+      style="width:350px;background-color:white;border-radius: 20px; position: absolute;height: 400px;left:670px;display: none;
+bottom: 300px;"
+      id="QR_code"
+    >
+      <img
+        src="{% static 'WhatsApp Image 2024-03-01 at 11.09.25_0815dae6.jpg' %}"
+        style="width:350px;top:20px;position: relative;"
+      />
+      <button
+        style="right:0;position: absolute;width:10%;height:5%;margin:2%;border-radius: 10vw;border-color: red;margin-top:2%;margin-left: 1%;"
+        id="X_form"
+      >
+        <b>X</b>
+      </button>
+    </div>
+    <button
+      style="
+bottom: 20px;
+border: solid 2px white;
+border-radius: 30px;
+background-color:lightyellow;
+font-family:cursive;
+font-size:20px;
+color: black;
+padding-right:60px;
+padding-left: 60px;	
+padding-bottom:10px ;
+padding-top: 10px;
+position: absolute;
+ "
+      id="X_form_button"
+    >
+      GET INTO
+    </button>
+  </body>
+</html>

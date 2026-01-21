@@ -1,0 +1,298 @@
+
+<!DOCTYPE html>
+ <html>
+ <head>
+
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Email</title>
+ </head>
+  <link
+    rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css"
+  />
+
+    <!-- bootstrp -->
+      <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-EVSTQN3/azprG1Anm3QDgpJLIm9Nao0Yz1ztcQTwFspd3yD65VohhpuuCOmLASjC" crossorigin="anonymous">
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
+
+
+     <link
+    rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css"
+  />
+
+    <script src="https://cdn.botpress.cloud/webchat/v1/inject.js"></script>
+    <script src="https://mediafiles.botpress.cloud/b54b4c65-0e07-448e-84c1-5a3820de84f7/webchat/config.js" defer ></script>
+
+ {% load static %}
+  <script  src="{% static 'jquery_3.6.min.js' %}"></script>
+    
+<style>
+
+  body::-webkit-scrollbar {
+  display: none;
+}
+    body{
+      background-color: #13131A;
+ 
+ }
+    
+</style>
+
+<body>
+  <div class="container">
+
+   <div>
+
+ 
+ 
+
+
+
+ <div style=" background-color: #0018;border-radius:10px;width:530px;height:700px;
+ margin-left:30px;margin-top:3px;padding: 30px;border: solid 0.9px white;" class="container-fluid"  >
+
+
+<p class="h3" style="color: #D3B4BD;">TO ADMIN ✉️</p>    
+
+<p class="h2" style="color: white;font-size: 33px;margin-top: 10px;"> Send Your Email to ADMIN</p>
+<p class="h6" style="color:white;font-family:sans-serif;margin-left:5px;">Let's send email! </p>
+
+<form class="container" method="POST" action="{% url 'EMAIL_SENDER' %}">
+{% csrf_token %}
+
+
+ 
+<div class="input-field " style="margin-top:100px;margin-left:-15px;">    
+    <label class="animate__animated animate__flash" style="margin-top:-20px">SEND TO<b style="color:red">*</b></label>
+    
+  </div>
+   <div class="input-field " style="margin-top:40px">
+    <textarea type="text" required spellcheck="false" style="overflow:visible; width: 95%;height:auto;background-color: transparent;color: white;border-radius: 10px;border: solid 2px yellow;max-height:150px;" name="TO"  id="textarea_all" placeholder="example@gmai.com,abc@gmai.com,"></textarea>  
+    
+  </div>
+
+   <div class="input-field " style="margin-top:40px">
+    <input type="text" required spellcheck="false" style="width: 95%;height:45px;" name="subject"> 
+    <label class="animate__animated animate__flash">subject</label>
+  </div>
+
+<div class="input-field" style="margin-top:20px;">
+     
+      <textarea type="text" required spellcheck="false" style="overflow:visible; width:95%;height:100px;background-color: transparent;color: white;border-radius: 10px;border: solid 2px white;max-height:150px;" name="content" id="textarea_all" placeholder="content"></textarea> 
+    
+  </div>
+
+<div class="input-field " style="margin-top:30px">
+    <input type="submit" value="SEND " style="width: 95%;height:45px;border: 2px solid #4E4EE9;background-color:#4E4EE9;"
+    class="btn btn-primary" > 
+
+</div>
+</form>
+</div>
+</div>
+
+
+  
+
+ {% for message in messages %}
+   
+
+
+ <div style="position: absolute;right:20px;bottom:45px;background-color: #191919;position: absolute;border-radius: 11px;display:flex;width:400px;color: white;padding: 10px;height:40px;border: solid skyblue 1px ;" class="animate__animated animate__zoomInRight" id="pop_Login">
+     <p style="top: 6px;position: absolute;">{{message |safe}}</p>
+     <button style="background-color: white;border-radius:9px;width:25px;height:30px;border:3px solid darkblue; 2px;position: absolute;top: 4px;right:5px;" id="pop_X_Login">X </button>
+ </div>
+ 
+  
+
+ </div>
+
+
+ 
+  
+{% endfor %}
+   
+
+ 
+<div class="container" style=" top:20px;position:absolute;margin-left:570px;display:;" id="ADD_butt_div">
+
+ <form action="" method="GET" class="">
+      {% csrf_token %}
+      <input type="text" name="search_admin" class="input-field"   hidden>
+      <button type="submit" style="position: absolute; margin-top:0px;margin-left:330px;font-family: cursive;border-radius: 6px;">SHOW ALL</button>
+
+   </form>
+
+  <button  style="position: absolute; margin-top:0px;margin-left:450px;font-family: cursive;border-radius: 6px;background-color: #289129 ;" onclick="SELECT_ALL()" >SELECT ALL</button>
+
+
+   <form action="" method="GET" class="search">
+      {% csrf_token %}
+      <input type="text" name="search_admin_email" placeholder=" Search Email id " class="input-field" id="search_input">
+      <button type="submit" style="position: absolute;left: 277px;background-color: lightblue;border: white solid 1px;border-bottom: 2px solid white;border-start-end-radius: 9px;height:29px;border-bottom-right-radius:9px ;">
+         <i class="bi bi-search">GO</i></button>
+
+   </form>
+<input type="text" value="{% for x in ADMIN_DATA %} {{x.ADMIN_email}},{% endfor %}" id="SELECT_ALL" hidden>
+
+<p style="margin-top:20px;color: white;font-family: cursive;">* Gmail suggestions click to add or remove</p>
+
+{% for x in ADMIN_DATA %}
+
+
+ <button style="border: lightblue 2px solid;padding:5px;border-radius: 13px;width: auto;max-width: 440px;overflow: hidden;background-color: transparent; margin-top: 14px;padding-inline-end: 40px;padding-inline-start: 20px;display:inline;" value="{{x.ADMIN_email}}" onclick="ADD{{x.id}}()" id="id_{{x.id}}" class="animate__animated animate__bounceInUp">
+
+<span style="color:white;width:auto;" >{{x.ADMIN_email}} </span>
+ </button>
+
+ 
+
+
+ <button style="border: darkred 2px solid;padding:5px;border-radius: 13px;width: auto;max-width: 440px;overflow: hidden;background-color: transparent; margin-top: 14px;padding-inline-end: 40px;padding-inline-start: 20px;display: none;" 
+    value="{{x.ADMIN_email}}" 
+    onclick="Remove{{x.id}}('{{x.ADMIN_email}}')" 
+    id="id_{{x.id}}_remove" 
+    class="animate__animated animate__bounceIn">
+
+    <span style="color:white;width:auto;">{{x.ADMIN_email}}</span>
+</button>
+
+ 
+
+<script >
+
+
+ $(document).ready(function(){
+    $("#pop_X_Login").click(function(){
+$("#pop_Login").hide(10);
+
+    });
+});
+
+
+ function SELECT_ALL() {
+     a = document.getElementById('SELECT_ALL').value
+    
+      
+      document.getElementById('textarea_all').value =a
+
+
+   }
+   function ADD{{x.id}}() {
+     a = document.getElementById('id_{{x.id}}').value
+
+      document.getElementById('id_{{x.id}}').style.display = "none";
+
+    document.getElementById('id_{{x.id}}_remove').style.display = 'inline';
+      b = document.getElementById('textarea_all').value
+
+      
+      c = document.getElementById('textarea_all').value =a+","+ b
+
+
+   }
+
+
+
+function Remove{{x.id}}(email_remove){
+
+      document.getElementById('id_{{x.id}}').style.display = "inline";
+    document.getElementById('id_{{x.id}}_remove').style.display = 'none';
+
+    let emails = document.getElementById('textarea_all').value
+    
+    // Email to remove (hard-coded within the function)
+    console.log(email_remove)
+    let emailToRemove = email_remove;
+
+    let emailsArray = emails.split(',');
+    let index = emailsArray.indexOf(emailToRemove);
+
+    if (index !== -1) {
+        emailsArray.splice(index, 1); // Remove one occurrence
+    }
+
+    let result = emailsArray.join(',');
+     document.getElementById('textarea_all').value=result
+}
+
+</script>
+
+<br>
+{% endfor %}
+ 
+
+
+
+ 
+   
+   
+ 
+ <style>
+       @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@200;300;400;500;600;700&display=swap');
+
+::placeholder{
+   color: gray;
+}
+ 
+.input-field{
+  position: relative;
+}
+.input-field input{
+   width: 350px;
+  height: 60px;
+  border-radius: 6px;
+  font-size: 18px;
+  padding: 0 15px;
+  border: 2px solid #fff;
+  background: transparent;
+  color: #fff;
+  outline: none;
+}
+.input-field label{
+  position: absolute;
+  top: 50%;
+  left: 15px;
+  transform: translateY(-50%);
+  color: #fff;
+  font-size: 19px;
+  pointer-events: none;
+  transition: 0.3s;
+}
+input:focus{
+  border: 2px solid #18ffff;
+}
+input:focus ~ label,
+input:valid ~ label{
+  top: -10px;
+  left:0px;
+  color: yellow;
+  font-size: 16px;
+  padding: 0 2px;
+   
+}
+   .search{
+      
+      left: 290px;
+      border-radius: 7px;
+      top:18px;
+      position:  ;
+      margin-left: 10px;
+      width: 25%;
+      max-width: 70%;
+      display: flex;
+      background-color:#9991;
+   }
+   #search_input{
+      width: 100%;
+      color: white;
+      background-color: #0001;
+      border-radius: 7px;
+      padding-left: 10px;
+   }
+
+</style>
+</div>
+</body>

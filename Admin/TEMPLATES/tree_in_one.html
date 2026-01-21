@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html>
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>product</title>
+</head>
+{% load static%}
+<script src="jquery_3.6.min.js"></script>
+ 
+ {% for x in FOOD_DATA %}
+ {% if x.id == 48 %}
+  
+<script>
+
+
+	function call_img_1(){
+		document.getElementById('i_watch_1').src="http://bigsmokeburger.com/wp-content/uploads/2019/03/combo.jpg"
+	}
+
+
+
+	function call_img_2(){
+		document.getElementById('i_watch_1').src="https://mcdonalds.co.nz/sites/mcdonalds.co.nz/files/deluxe_cheeseburger_combo-1.png";
+	}
+
+	function call_img_3(){
+		document.getElementById('i_watch_1').src="https://tse4.mm.bing.net/th?id=OIP.Yw9IvT4O9hIxerdNwwsJEAHaHa&pid=Api&P=0&h=180";
+	}
+
+	function call_img_4(){
+		document.getElementById('i_watch_1').src="https://tse2.mm.bing.net/th?id=OIP.1Daa6TVslKh9HqhzT4gBtQHaE4&pid=Api&P=0&h=180";
+	}
+</script>
+<body>
+	
+
+
+<img src="http://bigsmokeburger.com/wp-content/uploads/2019/03/combo.jpg" style="width:36%;margin-left:3%;margin-top: 2%; " id="i_watch_1">
+
+
+<div style="position:absolute;width:34.9%;margin-left:2.9%;background-color:#222222;padding: 0.5%;">
+	
+<img src="https://tse2.mm.bing.net/th?id=OIP.1Daa6TVslKh9HqhzT4gBtQHaE4&pid=Api&P=0&h=180" width="100px" style="border: solid 1px whitesmoke;padding: 0.5%" onclick="call_img_1();">
+<img src="https://mcdonalds.co.nz/sites/mcdonalds.co.nz/files/deluxe_cheeseburger_combo-1.png" width="100px"style="border: solid 1px whitesmoke;padding: 0.5%" onclick="call_img_2();">
+<img src="https://tse4.mm.bing.net/th?id=OIP.Yw9IvT4O9hIxerdNwwsJEAHaHa&pid=Api&P=0&h=180" width="100px"style="border: solid 1px whitesmoke;padding: 0.5%" onclick="call_img_3();">
+<img src="http://bigsmokeburger.com/wp-content/uploads/2019/03/combo.jpg" width="100px"style="border: solid 1px whitesmoke;padding:0.5%; " onclick="call_img_4();">
+
+</div>
+ 
+
+<div style="position:absolute;width:58%;height:100%; margin-left: 40%;top: 0;d">
+<h2 style="float:left;color: whitesmoke;margin-left:2%;position: absolute;font-size: 2.7vw;margin-top:7%;">Burger</h2>
+
+<br>
+<div style="margin-left:1%;margin-top: 2%;font-size:1.1	vw;">
+
+<p style="position:absolute;margin-top:12%;font-family:sans-serif;color: whitesmoke;">Brand:<span style="color:#A8741A;font-family:sans-serif;"><b>{{x.brand}}</b></span></p>
+
+<p style="position:absolute;margin-top:16%;font-family:sans-serif;color: whitesmoke;">Product Code:<span style="color:#A8741A;font-family:sans-serif;font-size:1.3vw;"><b>{{x.FOOD_code}}</b></span></p>
+
+
+
+<p style="position:absolute;margin-top:24%;font-family:sans-serif;color: whitesmoke;">Availability:<span style="color:#A8741A;font-family:sans-serif;font-size:1.3vw;"><b>in stock</b></span></p>
+
+<p style="color:#A8741A;font-family:sans-serif;margin-top:30%;position: absolute;font-size:1.4vw;text-decoration: line-through;">₹{{x.discont}}<b style="position:absolute;color: whitesmoke;padding-left:20%;font-size:2.6vw;margin-top: -11%;">{{x.price}}</b> </p>
+
+<hr style="border: solid 1px gray;font-family:sans-serif;margin-top:38%;position: absolute;width: 100%;"> 
+<h2 style="margin-top:40%;position: absolute;color: whitesmoke;">description</h2>
+<p style="margin-top:4%;position: absolute;color: whitesmoke;margin-top:340px"><b>{{x.description}}</b></p>
+
+
+<form action="" method="post">
+ 
+<input type="number" name="quantity" min="1" max="" value="1" style="margin-top:60%;width:7%;height:10%;">
+<input type="hidden" name="id" value="" />
+ 
+
+<button type="submit" name="Addtocart" style="width:30%;margin-top:60%;margin-left:20%; height:6%;position: absolute; background-color:orange;">Add To Card</button>
+ 
+
+
+</form>
+
+ 
+{% endif %}
+{% endfor %}
+
+ </body> 
+ </html>
+ 
+ 
+
+  

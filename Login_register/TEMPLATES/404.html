@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html>
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1,maximum-scale=1,minimum-scale=1,width=device-width,height=device-height">
+	<title>page not found!</title>
+	<link rel="icon" type="logo/icon" href="404.png">
+	   <link
+    rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css"
+  />
+</head>
+
+<script src="https://cdn.botpress.cloud/webchat/v1/inject.js"></script>
+<script src="https://mediafiles.botpress.cloud/b54b4c65-0e07-448e-84c1-5a3820de84f7/webchat/config.js" defer></script>
+<style >
+*{
+	user-select: none;
+
+
+}
+
+	a{
+		text-decoration: none;
+		color:darkred;
+	}
+	
+	.search{
+border: solid 1px;
+position: absolute;
+
+	}
+	input[type=text]{
+		display: inline-block;
+		color: #191919;
+		caret-color:green;
+		font-size:1px;
+		font-family:cursive;
+
+	}
+	.card {
+		display: none;
+     backdrop-filter: blur(16px) saturate(180%);
+    -webkit-backdrop-filter: blur(16px) saturate(180%);
+    background-color: rgba(17, 25, 40, 0.75);
+    border-radius: 12px;
+    border: 1px solid rgba(255, 255, 255, 0.125);
+    width: 328px;
+	height: 313px;
+
+}
+</style>
+
+<body style="background-color:white; zoom:110%;" >
+
+	
+<h1 style="font-size:70px; position: absolute; margin-top:160px; margin-left:150px; font-family:revert;" class="animate__animated  animate__fadeInDown"> Whoops, <br>that Page <br>is Gone.</h1>
+
+<p style="font-family:revert; font-size:18px;position: absolute; margin-top:420px; margin-left:150px; " class="animate__animated animate__fadeInDown">The link you clicked may be broken or the page<br> may have been removerd.You can try the search <br> box again or get back ot <b style="color:darkred;"><a href=""> home page.</a></p></b>
+ 
+
+<script>
+function inputvalue(){
+	//url chenge to a in b
+var a = document.getElementById('search_id').value;
+
+var b=document.getElementById('a_tag').href=a;
+console.log(a);
+console.log(b);}
+
+	</script>
+
+
+
+<input type="search" name="search_page"style="width:350px;height:50px;background-color:white ;border: solid
+2px #494950; border-radius:14px;margin-left:140px;margin-top:540px;padding-left:70px;font-size:20px;
+backdrop-filter: blur(10px);box-shadow: 0 8px 32px 0 rgba( 31, 38,135,0.31 ); padding-right:50px;cursor: url('https://cdn.custom-cursor.com/db/10863/32/minimal-pencil-pointer.png'),auto;" id="search_id" placeholder="search" spellcheck="on" autocomplete="on" class="animate__animated animate__pulse"> 
+
+<a href="" id="a_tag"> 
+{% load static %}	
+<img src="{% static 'search_3446276.PNG' %}"  style="width:20px;position:absolute;margin-top:556px;margin-left:-35px;" onclick="inputvalue();"autofocus onpaste="inputvalue();" class="animate__animated animate__flip">
+</a>
+<p style="color:#EEEEEE;position: absolute;font-size:30px; font-family:sans-serif;margin-left:190px;" >File Name Only</p>
+
+<img src="{% static '404 Webpage Designs _ Web Design Inspiration.gif' %}" style="margin-top:80px ;margin-left: 40px; position: fixed;" draggable="false" class="animate__animated animate__jackInTheBox">
+
+ <img src="{% static 'giphy.gif' %}" style="position: fixed;width: 300px;margin-left:450px;margin-top:440px;"draggable="false" class="animate__animated animate__bounce">
+<img src="{% static 'information_9195785.png' %}"width="24px" style="position:fixed;margin-top:500px;margin-left: 690px;">
+<img src="{% static 'bur.gif' %}" width="140px" style="position:fixed;margin-top:70px;margin-left: 620px;transform: rotate(30deg);" draggable="false" >
+</div>	
+
+<div class="card">
+
+</body>
+</html>

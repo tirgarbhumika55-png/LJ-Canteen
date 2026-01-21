@@ -1,0 +1,56 @@
+
+<!DOCTYPE html>
+ <html>
+ <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Account</title>
+ </head>
+ {% load static %}
+<style>
+    
+.Insert_div{
+    width: 350px;
+    margin-top:60px;
+    margin-bottom: 100px;
+    backdrop-filter: blur(110px);
+     background-color: rgba(0, 4, 0,3.100);
+     margin-left:450px;
+    height: 390px;
+    position: relative;
+     border-radius: 10px;
+}
+</style>
+<div class="Insert_div">
+    <button id="cancel" style="position:absolute;margin-top:24px;margin-left:310px;">X</button>
+<form method="post" action="{% url 'admin_update' ADMIN_DATA.id %}">
+{% csrf_token %}
+<p style="color: white;position:
+absolute;margin-left:30px;margin-top:30px;">name</p>
+
+<input type="text" name="up_name" value="{{ADMIN_DATA.ADMIN_name}}" 
+style="position:relative;margin-top:60px;
+height:30px;width:80%;border-radius:20px; margin-left:20px;padding-left: 10px;" placeholder="Enter Admin Name">
+
+
+<p style="color: white;position:
+absolute;margin-left:30px;margin-top:30px;">Email</p>
+
+
+ <input type="email"
+name="up_email" value="{{ADMIN_DATA.ADMIN_email}}" style="position:relative;margin-top:60px;
+height:30px;width:80%;border-radius:20px; margin-left:20px;padding-left: 10px;" placeholder="Enter email id"> 
+
+<p style="color: white;position:
+absolute;margin-left:30px;margin-top:30px;">password</p> 
+
+<input type="password" name="up_password" value="{{ADMIN_DATA.ADMIN_password}}" 
+style="position:relative;margin-top:60px;height:30px;width:80%;border-radius:20px;
+margin-left:20px;padding-left: 10px;" placeholder="Enter the password">
+<br>  
+
+ <button
+style="width:300px;height:40px;border-radius: 10px; margin-top:30px;margin-left:20px;background-color:khaki;"> submit</button> </form>
+
+
+</div>
